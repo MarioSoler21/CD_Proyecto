@@ -99,7 +99,7 @@ CLAUDE_CODE_PROMPT.md          prompt para integrarlo dentro del repo de Diproca
 ## Resultados (corte 2026-11-27)
 
 **Pronóstico de demanda** — holdout de 12 semanas (sin contar las semanas sin registro)
-- Ventas totales: WAPE **18.6%** · Pollo 13.6% · Cerdo 18.9% · Papa/congelados 19.6%
+- Ventas totales: WAPE **18.6%** · Pollo 13.6% · Cerdo 19.0% · Papa/congelados 19.6%
 - Productos top 25: WAPE mediano **29.6%**; los de demanda muy irregular quedan marcados con confianza baja
 - Ningún modelo gana siempre (Holt amortiguado y naive estacional ganan 11 series cada uno) → justifica la selección automática por serie
 
@@ -108,15 +108,15 @@ CLAUDE_CODE_PROMPT.md          prompt para integrarlo dentro del repo de Diproca
 |---|---|---|---|
 | Regla de negocio (recencia ÷ intervalo) | 0.693 | 0.352 | 30.7% |
 | Regresión Logística | 0.887 | 0.499 | 41.2% |
-| **Gradient-Boosted Trees** | **0.880** | **0.555** | **41.2%** |
+| **Gradient-Boosted Trees** | **0.881** | **0.565** | **40.7%** |
 
-Variables más importantes: antigüedad, intervalo habitual entre pedidos, pedidos históricos, recencia.
+Variables más importantes: recencia, antigüedad, intervalo habitual entre pedidos, monto de 90 días, pedidos históricos.
 
-**Segmentación** — k = 5 (silhouette 0.414): 14 clientes VIP generan el **73.6%** del ingreso; 34 clientes "En riesgo" llevan ~100 días sin pedir.
+**Segmentación** — k = 4 (silhouette 0.452): 33 clientes VIP generan el **89.6%** del ingreso; 34 clientes "En riesgo" llevan ~100 días sin pedir.
 
 **Recomendador** — evaluación offline desde 2026-10-27
 - "¿Olvidaste…?": **42.5%** de las alertas se recompraron en ≤ 30 días
-- Cross-sell FP-Growth: precisión@5 de 5.6% vs 4.8% recomendando lo más vendido (+19%)
+- Cross-sell FP-Growth: precisión@5 de 5.6% vs 4.7% recomendando lo más vendido (+19%)
 
 ## Limitaciones
 
