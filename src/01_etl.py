@@ -98,7 +98,7 @@ if ARGS.con_sintetico:
 
 precios_est = (spark.read.option("header", True).option("inferSchema", True)
                .csv(str(RAW / "catalogo_precios_estimados.csv")))
-if (BRONZE / "supabase_precios").exists():
+if ARGS.fuente == "supabase" and (BRONZE / "supabase_precios").exists():
     precios_reales = leer(spark, BRONZE / "supabase_precios")
 else:
     precios_reales = spark.createDataFrame([], "ID_Producto long, Precio_Unitario_HNL double, Vigente_Desde string")

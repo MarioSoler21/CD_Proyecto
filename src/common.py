@@ -108,7 +108,9 @@ def leer(spark, path):
     for i, campo in enumerate(tabla.schema):   # columnas de partición llegan como dictionary
         if pa.types.is_dictionary(campo.type):
             tabla = tabla.set_column(i, campo.name, tabla.column(i).cast(campo.type.value_type))
-    return spark.createDataFrame(tabla)
+    # materializar en memoria de Spark y cortar el linaje: si no, cada acción posterior vuelve a
+    # serializar la tabla Arrow completa dentro del plan y el driver se queda sin memoria.
+    return spark.createDataFrame(tabla).localCheckpoint(eager=True)
 
 
 def write_json(name: str, obj) -> Path:
