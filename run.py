@@ -69,7 +69,7 @@ def main() -> None:
     else:
         if not lectura:
             sys.exit("✖ Falta la conexión a Supabase. Copia .env.example a .env y pega tu DATABASE_URL\n"
-                     "  (Supabase → Project Settings → Database → Connection string → URI).")
+                     "  (Supabase → Connect → Session pooler).")
         paso("00_extraer_supabase")
         paso("01_etl", "--fuente", "supabase")
 

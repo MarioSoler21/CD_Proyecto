@@ -38,7 +38,7 @@ python run.py --sin-publicar    # igual, pero sin escribir en Supabase
 python run.py --demo            # entregable académico: CSV + historia sintética, sin Supabase
 ```
 
-`DATABASE_URL`: Supabase → *Project Settings → Database → Connection string → URI*. Opcional y más seguro: usuarios separados `SUPABASE_DB_URL` (solo lectura) y `SUPABASE_ANALYTICS_DB_URL` (escritura solo en `analytics`); ver `.env.example`.
+`DATABASE_URL`: Supabase → *Connect → Session pooler* (IPv4; el host directo `db.<ref>.supabase.co` solo tiene IPv6). Opcional y más seguro: usuarios separados `SUPABASE_DB_URL` (solo lectura) y `SUPABASE_ANALYTICS_DB_URL` (escritura solo en `analytics`); ver `.env.example`.
 
 Dashboard React local (opcional): `cd dashboard && npm install && npm run dev` → http://localhost:5173.
 
