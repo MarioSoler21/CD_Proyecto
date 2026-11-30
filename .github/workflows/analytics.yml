@@ -1,0 +1,77 @@
+# Job semanal de Diprocar Insights: Supabase → PySpark (ETL + modelos) → esquema analytics
+#
+# Secretos (Settings → Secrets and variables → Actions): basta DATABASE_URL (la conexión de
+# Supabase). Opcional y más seguro: SUPABASE_DB_URL (solo lectura) + SUPABASE_ANALYTICS_DB_URL.
+name: analytics-semanal
+
+on:
+  schedule:
+    - cron: "0 11 * * 1"   # lunes 11:00 UTC = 5:00 a. m. hora Honduras (UTC-6, sin horario de verano)
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Publicar resultados en Supabase (si no, solo valida y sube el artefacto)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analytics-semanal
+  cancel-in-progress: false   # nunca cortar una publicación a medias
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONIOENCODING: utf-8
+      SPARK_DRIVER_MEMORY: 4g
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Pipeline 00 → 07
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_ANALYTICS_DB_URL: ${{ secrets.SUPABASE_ANALYTICS_DB_URL }}
+          PUBLICAR: ${{ github.event_name == 'schedule' || inputs.publicar }}
+        run: |
+          if [ "$PUBLICAR" = "true" ]; then python run.py
+          else python run.py --sin-publicar; fi
+
+      - name: Resumen
+        if: always()
+        run: |
+          if [ -f data/lakehouse/gold/_meta.json ]; then
+            echo '### Diprocar Insights' >> "$GITHUB_STEP_SUMMARY"
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"
+            cat data/lakehouse/gold/_meta.json >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # El artefacto contiene nombres de clientes: queda privado al repo y expira en 30 días.
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: dashboard-${{ github.run_number }}
+          path: |
+            output/dashboard_data/dashboard.json
+            output/dashboard_data/calidad_datos.json
+            data/lakehouse/gold/_meta.json
+          retention-days: 30

@@ -1,0 +1,7 @@
+# Probado con Python 3.11 / 3.13 + Java 17 / 21. PySpark necesita Java 17 o superior.
+pyspark>=4.0,<5
+pandas>=2.2,<3        # PySpark 4.0 todavía no soporta pandas 3
+numpy>=2.0
+pyarrow>=15
+statsmodels>=0.14
+psycopg[binary]>=3.2  # extracción (00) y publicación (07) en Supabase/Postgres

@@ -1,0 +1,21 @@
+data/lakehouse/
+dashboard/node_modules/
+dashboard/dist/
+dashboard/dist-single/
+__pycache__/
+spark-warehouse/
+metastore_db/
+derby.log
+.DS_Store
+.venv/
+output_original_backup/
+# Datos con nombres de clientes reales: no subir a un repo (aunque sea privado, los artefactos de CI bastan)
+data/raw/pedidos_reales_*.csv
+data/raw/pedidos_sinteticos_*.csv
+output/dashboard_data/
+dashboard/public/data/
+
+# Credenciales y logs locales
+.env
+*.log
+.hadoop/
