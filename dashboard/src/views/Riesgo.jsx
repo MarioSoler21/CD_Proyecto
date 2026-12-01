@@ -29,8 +29,11 @@ export default function Riesgo({ data }) {
         <Kpi label="▲ Riesgo ALTO" value={int(r.ALTO?.Clientes || 0)} delta={`≈ ${hnl(r.ALTO?.Valor_Mensual_En_Riesgo_HNL || 0)} / mes en juego`} />
         <Kpi label="● Riesgo MEDIO" value={int(r.MEDIO?.Clientes || 0)} delta={`≈ ${hnl(r.MEDIO?.Valor_Mensual_En_Riesgo_HNL || 0)} / mes en juego`} />
         <Kpi label="▼ Riesgo BAJO" value={int(r.BAJO?.Clientes || 0)} />
-        <Kpi label={`Precisión del modelo (${rk.modelo_elegido})`} value={`AUC ${num(elegido.auc_roc, 2)}`}
-             delta={`vs ${num(regla.auc_roc, 2)} de la regla simple de recencia`} up />
+        {elegido && regla
+          ? <Kpi label={`Precisión del modelo (${rk.modelo_elegido})`} value={`AUC ${num(elegido.auc_roc, 2)}`}
+                 delta={`vs ${num(regla.auc_roc, 2)} de la regla simple de recencia`} up />
+          : <Kpi label="Método usado" value="Regla de negocio"
+                 delta="Aún no hay historia suficiente para entrenar el modelo" />}
       </div>
 
       <Card title="Lista de llamadas para vendedores" sub={rk.pregunta + ' Ordenado por valor en riesgo (monto mensual × probabilidad).'}>
