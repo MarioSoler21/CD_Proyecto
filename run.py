@@ -34,7 +34,8 @@ def cargar_env() -> None:
         if not linea or linea.startswith("#") or "=" not in linea:
             continue
         k, v = linea.split("=", 1)
-        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+        if not os.environ.get(k.strip()):
+            os.environ[k.strip()] = v.strip().strip('"').strip("'")
 
 
 def paso(script: str, *args: str) -> None:
@@ -59,7 +60,8 @@ def main() -> None:
     lectura = os.environ.get("SUPABASE_DB_URL") or os.environ.get("DATABASE_URL")
     if lectura:
         os.environ["SUPABASE_DB_URL"] = lectura
-        os.environ.setdefault("SUPABASE_ANALYTICS_DB_URL", lectura)
+        if not os.environ.get("SUPABASE_ANALYTICS_DB_URL"):
+            os.environ["SUPABASE_ANALYTICS_DB_URL"] = lectura
 
     t0 = time.time()
     if a.demo:
